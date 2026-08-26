@@ -1,18 +1,69 @@
-# Enigma E-Commerce
+# Enigma
 
-Full-stack e-commerce application with a Spring Boot backend and React/Vite
-frontend.
+Enigma is a full-stack gaming gear e-commerce website with a Spring Boot REST
+API and a React/Vite frontend. It provides authenticated shopping, server-side
+carts and orders, admin product management, image uploads, Google OAuth2, JWT
+security, and an optional Gemini-powered assistant.
+
+## Project structure
+
+```text
+.
+├── back_end/                 # Spring Boot 3.5.1 API
+│   ├── src/main/java/        # Controllers, services, security, and models
+│   ├── src/main/resources/   # Application configuration and schema
+│   └── src/test/             # Backend tests
+├── front_end/                # React 18 + Vite website
+│   ├── src/api/              # Axios API clients
+│   ├── src/components/       # Shared UI components
+│   ├── src/context/          # Authentication and cart state
+│   └── src/pages/            # Store, auth, cart, checkout, orders, and admin
+├── INTEGRATION_PLAN.md       # API contracts and integration reference
+└── readme                    # This guide
+```
+
+## Website features
+
+- Username/password registration and login with BCrypt and JWT
+- Optional Google OAuth2 sign-in
+- Gaming gear catalogue, product details, search, and image rendering
+- Admin-only product creation, editing, image upload, and deletion
+- Persistent carts with add, remove, and clear operations
+- Transactional checkout with idempotency keys
+- Inventory-safe stock decrement and cancellation restoration
+- Order history and order cancellation
+- Optional authenticated Enigma AI assistant
+- Validation, centralized JSON errors, and Swagger/OpenAPI documentation
+
+## Technology stack
+
+### Backend
+
+- Java 21+
+- Spring Boot 3.5.1
+- Spring Web, Spring Data JPA, and Spring Security
+- MySQL 8+
+- JJWT, Google OAuth2, and Google GenAI
+- MapStruct and Lombok
+
+### Frontend
+
+- React 18
+- React Router
+- Axios
+- Vite
+- Tailwind CSS
 
 ## Requirements
 
-- Java 21+
-- MySQL 8+
-- Node.js 18+
+- Java 21 or newer
+- MySQL 8 or newer
+- Node.js 18 or newer
+- npm
 
-## Backend
+## Configuration
 
-1. Create the `spring_security` MySQL database.
-2. Set the environment variables below before starting the application:
+Never commit secrets. Configure the backend with environment variables:
 
 ```text
 DB_URL=jdbc:mysql://localhost:3306/spring_security
@@ -24,35 +75,92 @@ GOOGLE_CLIENT_SECRET=<optional-google-client-secret>
 GEMINI_API_KEY=<optional-gemini-api-key>
 ```
 
-Run the backend from `back_end`:
+Create the `spring_security` database before starting the backend. Hibernate
+uses `ddl-auto=update` for local development.
+
+Google OAuth2 and Gemini chat are optional; the core username/password
+shopping flow works without them.
+
+## Run Enigma locally
+
+Start the backend:
 
 ```powershell
+cd back_end
 .\mvnw.cmd spring-boot:run
 ```
 
-The API runs on `http://localhost:8080`.
+The API runs at `http://localhost:8080`.
 
-## Frontend
-
-Install dependencies and start the development server from `front_end`:
+Start the website in a second terminal:
 
 ```powershell
+cd front_end
 npm install
 npm run dev
 ```
 
-The frontend runs on `http://localhost:3000` and proxies API requests to the
-backend.
+The Enigma website runs at `http://localhost:3000`. Vite proxies API and OAuth
+requests to the backend during development.
+
+## API overview
+
+### Public authentication
+
+- `POST /auth/login`
+- `POST /register`
+- `GET /oauth2/authorization/google`
+
+### Authenticated customer operations
+
+- `GET /getall`
+- `GET /getProduct/{id}`
+- `GET /search?keyword=...`
+- `GET /cart`
+- `POST /cart/add`
+- `DELETE /cart/items/{itemId}`
+- `DELETE /cart/clear`
+- `POST /orders/checkout`
+- `GET /orders/history`
+- `POST /orders/{orderId}/cancel`
+- `POST /api/chat`
+
+### Admin operations
+
+- `POST /addProduct`
+- `PUT /update/{id}`
+- `DELETE /delete/{id}`
+
+Protected requests use `Authorization: Bearer <jwt-token>`.
+
+See `INTEGRATION_PLAN.md` for request bodies, response shapes, multipart
+field names, roles, and frontend mappings.
 
 ## Validation
+
+Run backend tests:
 
 ```powershell
 cd back_end
 .\mvnw.cmd test
+```
 
-cd ..\front_end
+The backend test context requires a reachable MySQL instance and valid
+`DB_PASSWORD`.
+
+Build the frontend:
+
+```powershell
+cd front_end
 npm run build
 ```
 
-Never commit `.env` files, API keys, OAuth secrets, database passwords, or
-generated `node_modules`, `dist`, or `target` directories.
+## Security and repository hygiene
+
+- Keep database passwords, JWT secrets, OAuth credentials, and API keys in
+  environment variables.
+- Never commit `.env` files or generated `node_modules`, `dist`, or `target`
+  directories.
+- Use a unique production `JWT_SECRET`; never use the local fallback in
+  deployment.
+- Configure the Google OAuth redirect URI for the deployed Enigma URL.
