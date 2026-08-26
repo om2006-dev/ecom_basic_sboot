@@ -1,0 +1,226 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Enigma - Login &amp; Register</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#7dde00",
+                        "secondary-container": "#29a378",
+                        "outline": "#89957a",
+                        "on-secondary-container": "#003120",
+                        "on-primary-fixed-variant": "#2a5000",
+                        "surface-variant": "#353534",
+                        "primary": "#ffffff",
+                        "surface-container-low": "#1c1b1b",
+                        "primary-container": "#8ffd00",
+                        "inverse-on-surface": "#313030",
+                        "tertiary-container": "#ebddfe",
+                        "on-secondary-fixed-variant": "#005138",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#6a607b",
+                        "surface": "#131313",
+                        "surface-bright": "#3a3939",
+                        "on-surface-variant": "#bfcbae",
+                        "on-tertiary-fixed": "#1f172f",
+                        "surface-tint": "#7dde00",
+                        "border-subtle": "#2a2a2a",
+                        "surface-container": "#201f1f",
+                        "surface-container-highest": "#353534",
+                        "on-primary-container": "#3d7100",
+                        "primary-fixed": "#8ffd00",
+                        "surface-dim": "#131313",
+                        "surface-charcoal": "#121212",
+                        "on-tertiary": "#352c45",
+                        "secondary": "#6adbab",
+                        "on-background": "#e5e2e1",
+                        "on-primary": "#1b3700",
+                        "secondary-fixed-dim": "#6adbab",
+                        "tertiary": "#ffffff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#003826",
+                        "text-muted": "#888888",
+                        "inverse-surface": "#e5e2e1",
+                        "on-error": "#690005",
+                        "outline-variant": "#3f4a34",
+                        "inverse-primary": "#396a00",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#ebddfe",
+                        "text-primary": "#FFFFFF",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed": "#87f8c6",
+                        "on-secondary-fixed": "#002114",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-panel": "#1a1a1a",
+                        "background": "#131313",
+                        "on-primary-fixed": "#0d2000",
+                        "on-tertiary-fixed-variant": "#4c425c",
+                        "tertiary-fixed-dim": "#cec1e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "container-max": "1440px",
+                        "margin-mobile": "20px",
+                        "section-gap": "120px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Outfit"],
+                        "headline-lg": ["Outfit"],
+                        "display-lg": ["Outfit"],
+                        "label-mono": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Outfit"],
+                        "headline-md": ["Outfit"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-mono": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0a0a0a; color: #ffffff; }
+        .glass-panel { background: rgba(18, 18, 18, 0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid #2a2a2a; }
+        .input-glow:focus { box-shadow: 0 0 20px 0 rgba(144, 255, 0, 0.15); border-color: #90ff00; outline: none; }
+        .btn-primary { background-color: #90ff00; color: #0a0a0a; border: none; transition: transform 0.2s ease; }
+        .btn-primary:hover { transform: scale(1.02); }
+        .btn-secondary { background-color: transparent; border: 1px solid #90ff00; color: #90ff00; transition: background-color 0.2s ease, color 0.2s ease; }
+        .btn-secondary:hover { background-color: rgba(144, 255, 0, 0.1); }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 antialiased selection:bg-primary-fixed-dim selection:text-surface-charcoal relative overflow-hidden">
+<!-- Background Design Element -->
+<div class="absolute inset-0 z-0 pointer-events-none opacity-20" style="background-image: radial-gradient(circle at 50% 0%, #29a378 0%, transparent 50%);"></div>
+<div class="w-full max-w-md z-10">
+<!-- Toggle Container for Demo Purposes -->
+<div class="mb-8 flex justify-center space-x-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps uppercase" onclick="document.getElementById('login-view').classList.remove('hidden'); document.getElementById('register-view').classList.add('hidden');">Login View</button>
+<span class="text-outline-variant font-label-caps text-label-caps">|</span>
+<button class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps uppercase" onclick="document.getElementById('login-view').classList.add('hidden'); document.getElementById('register-view').classList.remove('hidden');">Register View</button>
+</div>
+<!-- 4. LOGIN SCREEN -->
+<div class="glass-panel p-8 sm:p-12 rounded-DEFAULT shadow-2xl relative" id="login-view">
+<div class="absolute inset-0 bg-surface-panel opacity-50 z-[-1] rounded-DEFAULT"></div>
+<div class="flex justify-center mb-10">
+<img alt="Enigma Logo" class="h-16 w-16 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3YsZfjx9vNU4e_8EVPAJ5Qby2I6cUn48Cs4cokdl5hpihMYH11f42SbP9wPNl-pzR8--lwY8SbLtct9FhQbkSY5Giso5HDISHYnQ0AU5Py8K0q30T0cnQ44RCGCgnOsFx87BdjNxT8ApBBamJzWorKI9dWwHMKyN0TwpxLL5MjATphnb8m0kqHRa0S0Z1tAtvM0nUyWmneAyFflZ0o2SzedxTKt9rk59LK8IWRvDbYh7hXzXfSFOE">
+</div>
+<h1 class="font-headline-md text-headline-md text-primary mb-2 text-center uppercase tracking-wider">Access Systems</h1>
+<p class="font-body-md text-body-md text-text-muted text-center mb-8">Authenticate to manage your hardware.</p>
+<form class="space-y-6">
+<div>
+<label class="block font-label-mono text-label-mono text-on-surface-variant mb-2" for="email">EMAIL IDENTIFIER</label>
+<input class="w-full bg-surface-charcoal border border-border-subtle rounded-DEFAULT p-3 text-text-primary font-body-md text-body-md input-glow transition-all" id="email" placeholder="commander@enigma.sys" type="email">
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<label class="block font-label-mono text-label-mono text-on-surface-variant" for="password">SECURITY KEY</label>
+<a class="font-label-mono text-label-mono text-primary-fixed-dim hover:text-primary transition-colors" href="#">Recover?</a>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-charcoal border border-border-subtle rounded-DEFAULT p-3 text-text-primary font-body-md text-body-md input-glow transition-all" id="password" placeholder="••••••••" type="password">
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">visibility</span>
+</button>
+</div>
+</div>
+<button class="w-full btn-primary font-label-caps text-label-caps uppercase py-4 rounded-DEFAULT flex items-center justify-center space-x-2 mt-4" type="submit">
+<span>Initialize Session</span>
+<span class="material-symbols-outlined text-[18px]">login</span>
+</button>
+</form>
+<div class="mt-8 relative flex items-center justify-center">
+<div class="absolute inset-x-0 border-t border-border-subtle"></div>
+<span class="relative bg-surface-charcoal px-4 font-label-mono text-label-mono text-text-muted uppercase text-[10px]">Or bypass with</span>
+</div>
+<button class="w-full mt-6 bg-transparent border border-border-subtle hover:bg-surface-variant text-text-primary font-body-md text-body-md py-3 rounded-DEFAULT flex items-center justify-center space-x-3 transition-colors">
+<svg class="w-5 h-5" viewBox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="currentColor"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="currentColor"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="currentColor"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="currentColor"></path>
+</svg>
+<span>Google Protocol</span>
+</button>
+<div class="mt-8 text-center">
+<span class="font-body-md text-body-md text-text-muted">Unregistered asset?</span>
+<button class="font-body-md text-body-md text-primary-fixed-dim hover:text-primary transition-colors ml-2 font-medium" onclick="document.getElementById('login-view').classList.add('hidden'); document.getElementById('register-view').classList.remove('hidden');">Request Access</button>
+</div>
+</div>
+<!-- 5. REGISTER SCREEN (Hidden by default) -->
+<div class="glass-panel p-8 sm:p-12 rounded-DEFAULT shadow-2xl relative hidden" id="register-view">
+<div class="absolute inset-0 bg-surface-panel opacity-50 z-[-1] rounded-DEFAULT"></div>
+<div class="flex justify-center mb-8">
+<img alt="Enigma Logo" class="h-12 w-12 object-contain opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3YsZfjx9vNU4e_8EVPAJ5Qby2I6cUn48Cs4cokdl5hpihMYH11f42SbP9wPNl-pzR8--lwY8SbLtct9FhQbkSY5Giso5HDISHYnQ0AU5Py8K0q30T0cnQ44RCGCgnOsFx87BdjNxT8ApBBamJzWorKI9dWwHMKyN0TwpxLL5MjATphnb8m0kqHRa0S0Z1tAtvM0nUyWmneAyFflZ0o2SzedxTKt9rk59LK8IWRvDbYh7hXzXfSFOE">
+</div>
+<h2 class="font-headline-md text-headline-md text-primary mb-2 text-center uppercase tracking-wider">New Operative</h2>
+<p class="font-body-md text-body-md text-text-muted text-center mb-8">Establish your Enigma credentials.</p>
+<form class="space-y-5">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-mono text-label-mono text-on-surface-variant mb-2" for="fname">FIRST NAME</label>
+<input class="w-full bg-surface-charcoal border border-border-subtle rounded-DEFAULT p-3 text-text-primary font-body-md text-body-md input-glow transition-all" id="fname" type="text">
+</div>
+<div>
+<label class="block font-label-mono text-label-mono text-on-surface-variant mb-2" for="lname">LAST NAME</label>
+<input class="w-full bg-surface-charcoal border border-border-subtle rounded-DEFAULT p-3 text-text-primary font-body-md text-body-md input-glow transition-all" id="lname" type="text">
+</div>
+</div>
+<div>
+<label class="block font-label-mono text-label-mono text-on-surface-variant mb-2" for="reg-email">COMMUNICATION VECTOR (EMAIL)</label>
+<input class="w-full bg-surface-charcoal border border-border-subtle rounded-DEFAULT p-3 text-text-primary font-body-md text-body-md input-glow transition-all" id="reg-email" type="email">
+</div>
+<div>
+<label class="block font-label-mono text-label-mono text-on-surface-variant mb-2" for="reg-password">ENCRYPTION KEY</label>
+<div class="relative">
+<input class="w-full bg-surface-charcoal border border-border-subtle rounded-DEFAULT p-3 text-text-primary font-body-md text-body-md input-glow transition-all" id="reg-password" type="password">
+<div class="absolute right-3 top-1/2 -translate-y-1/2 flex space-x-1">
+<div class="w-2 h-2 rounded-full bg-border-subtle"></div>
+<div class="w-2 h-2 rounded-full bg-border-subtle"></div>
+<div class="w-2 h-2 rounded-full bg-border-subtle"></div>
+</div>
+</div>
+<p class="text-[10px] font-label-mono text-outline mt-2 uppercase tracking-wide">Requires minimum 12 cycles, alpha-numeric complex.</p>
+</div>
+<div class="flex items-start space-x-3 pt-2">
+<input class="mt-1 bg-surface-charcoal border-border-subtle rounded-sm text-primary-fixed-dim focus:ring-primary-fixed-dim focus:ring-offset-surface-charcoal focus:ring-1 cursor-pointer" id="terms" type="checkbox">
+<label class="font-body-md text-body-md text-text-muted text-sm leading-tight cursor-pointer" for="terms">
+                        I acknowledge the <a class="text-primary-fixed-dim hover:underline" href="#">Systems Directive</a> and <a class="text-primary-fixed-dim hover:underline" href="#">Privacy Protocol</a>.
+                    </label>
+</div>
+<button class="w-full btn-secondary font-label-caps text-label-caps uppercase py-4 rounded-DEFAULT flex items-center justify-center space-x-2 mt-6" type="submit">
+<span>Construct Identity</span>
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+</button>
+</form>
+<div class="mt-8 text-center">
+<span class="font-body-md text-body-md text-text-muted">Already configured?</span>
+<button class="font-body-md text-body-md text-primary hover:text-primary-fixed-dim transition-colors ml-2 font-medium" onclick="document.getElementById('register-view').classList.add('hidden'); document.getElementById('login-view').classList.remove('hidden');">Return to Access</button>
+</div>
+</div>
+</div>
+</body></html>

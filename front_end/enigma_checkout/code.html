@@ -1,0 +1,312 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Enigma Checkout</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;family=Outfit:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#7dde00",
+                        "secondary-container": "#29a378",
+                        "outline": "#89957a",
+                        "on-secondary-container": "#003120",
+                        "on-primary-fixed-variant": "#2a5000",
+                        "surface-variant": "#353534",
+                        "primary": "#ffffff",
+                        "surface-container-low": "#1c1b1b",
+                        "primary-container": "#8ffd00",
+                        "inverse-on-surface": "#313030",
+                        "tertiary-container": "#ebddfe",
+                        "on-secondary-fixed-variant": "#005138",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#6a607b",
+                        "surface": "#131313",
+                        "surface-bright": "#3a3939",
+                        "on-surface-variant": "#bfcbae",
+                        "on-tertiary-fixed": "#1f172f",
+                        "surface-tint": "#7dde00",
+                        "border-subtle": "#2a2a2a",
+                        "surface-container": "#201f1f",
+                        "surface-container-highest": "#353534",
+                        "on-primary-container": "#3d7100",
+                        "primary-fixed": "#8ffd00",
+                        "surface-dim": "#131313",
+                        "surface-charcoal": "#121212",
+                        "on-tertiary": "#352c45",
+                        "secondary": "#6adbab",
+                        "on-background": "#e5e2e1",
+                        "on-primary": "#1b3700",
+                        "secondary-fixed-dim": "#6adbab",
+                        "tertiary": "#ffffff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#003826",
+                        "text-muted": "#888888",
+                        "inverse-surface": "#e5e2e1",
+                        "on-error": "#690005",
+                        "outline-variant": "#3f4a34",
+                        "inverse-primary": "#396a00",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#ebddfe",
+                        "text-primary": "#FFFFFF",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed": "#87f8c6",
+                        "on-secondary-fixed": "#002114",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-panel": "#1a1a1a",
+                        "background": "#131313",
+                        "on-primary-fixed": "#0d2000",
+                        "on-tertiary-fixed-variant": "#4c425c",
+                        "tertiary-fixed-dim": "#cec1e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "container-max": "1440px",
+                        "margin-mobile": "20px",
+                        "section-gap": "120px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Outfit"],
+                        "headline-lg": ["Outfit"],
+                        "display-lg": ["Outfit"],
+                        "label-mono": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Outfit"],
+                        "headline-md": ["Outfit"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-mono": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .loading-spinner {
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-left-color: #000;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-background text-text-primary min-h-screen flex flex-col font-body-md selection:bg-primary-fixed-dim selection:text-background">
+<!-- Top Nav Placeholder - Suppressed for checkout context but logo kept for brand -->
+<header class="w-full flex items-center justify-center py-6 border-b border-border-subtle bg-surface/80 backdrop-blur-md sticky top-0 z-50">
+<img alt="Enigma Logo" class="h-10 w-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3YsZfjx9vNU4e_8EVPAJ5Qby2I6cUn48Cs4cokdl5hpihMYH11f42SbP9wPNl-pzR8--lwY8SbLtct9FhQbkSY5Giso5HDISHYnQ0AU5Py8K0q30T0cnQ44RCGCgnOsFx87BdjNxT8ApBBamJzWorKI9dWwHMKyN0TwpxLL5MjATphnb8m0kqHRa0S0Z1tAtvM0nUyWmneAyFflZ0o2SzedxTKt9rk59LK8IWRvDbYh7hXzXfSFOE">
+<span class="ml-4 font-headline-md text-headline-md font-bold tracking-tighter text-primary">ENIGMA</span>
+</header>
+<main class="flex-1 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-gutter grid grid-cols-1 lg:grid-cols-12 gap-gutter relative">
+<!-- Left Column: Checkout Details -->
+<div class="lg:col-span-7 flex flex-col gap-8">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">Checkout</h1>
+<!-- Shipping Section -->
+<section class="bg-surface-panel border border-border-subtle rounded p-6 shadow-sm relative overflow-hidden group transition-all duration-300">
+<div class="absolute inset-0 bg-primary-fixed-dim/0 group-hover:bg-primary-fixed-dim/[0.02] transition-colors pointer-events-none"></div>
+<h2 class="font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2">
+<span aria-hidden="true" class="material-symbols-outlined text-primary-fixed-dim" data-icon="local_shipping">local_shipping</span>
+                    Shipping Information
+                </h2>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="md:col-span-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2">Email</label>
+<input class="w-full bg-surface-charcoal border border-border-subtle rounded focus:border-primary-fixed-dim focus:ring-1 focus:ring-primary-fixed-dim text-primary placeholder-text-muted px-4 py-3 font-body-md text-body-md transition-colors" placeholder="user@example.com" type="email">
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2">First Name</label>
+<input class="w-full bg-surface-charcoal border border-border-subtle rounded focus:border-primary-fixed-dim focus:ring-1 focus:ring-primary-fixed-dim text-primary placeholder-text-muted px-4 py-3 font-body-md text-body-md transition-colors" placeholder="Jane" type="text">
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2">Last Name</label>
+<input class="w-full bg-surface-charcoal border border-border-subtle rounded focus:border-primary-fixed-dim focus:ring-1 focus:ring-primary-fixed-dim text-primary placeholder-text-muted px-4 py-3 font-body-md text-body-md transition-colors" placeholder="Doe" type="text">
+</div>
+<div class="md:col-span-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2">Address</label>
+<input class="w-full bg-surface-charcoal border border-border-subtle rounded focus:border-primary-fixed-dim focus:ring-1 focus:ring-primary-fixed-dim text-primary placeholder-text-muted px-4 py-3 font-body-md text-body-md transition-colors" placeholder="123 Sector Grid" type="text">
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2">City</label>
+<input class="w-full bg-surface-charcoal border border-border-subtle rounded focus:border-primary-fixed-dim focus:ring-1 focus:ring-primary-fixed-dim text-primary placeholder-text-muted px-4 py-3 font-body-md text-body-md transition-colors" placeholder="Neo Tokyo" type="text">
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2">Postal Code</label>
+<input class="w-full bg-surface-charcoal border border-border-subtle rounded focus:border-primary-fixed-dim focus:ring-1 focus:ring-primary-fixed-dim text-primary placeholder-text-muted px-4 py-3 font-body-md text-body-md transition-colors" placeholder="90001" type="text">
+</div>
+</form>
+</section>
+<!-- Payment Section -->
+<section class="bg-surface-panel border border-border-subtle rounded p-6 shadow-sm relative overflow-hidden group transition-all duration-300">
+<div class="absolute inset-0 bg-primary-fixed-dim/0 group-hover:bg-primary-fixed-dim/[0.02] transition-colors pointer-events-none"></div>
+<h2 class="font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2">
+<span aria-hidden="true" class="material-symbols-outlined text-primary-fixed-dim" data-icon="credit_card">credit_card</span>
+                   Payment Details
+               </h2>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="md:col-span-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2">Card Number</label>
+<div class="relative">
+<input class="w-full bg-surface-charcoal border border-border-subtle rounded focus:border-primary-fixed-dim focus:ring-1 focus:ring-primary-fixed-dim text-primary placeholder-text-muted px-4 py-3 font-label-mono text-label-mono transition-colors pl-12" placeholder="0000 0000 0000 0000" type="text">
+<span aria-hidden="true" class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="payment">payment</span>
+</div>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2">Expiry (MM/YY)</label>
+<input class="w-full bg-surface-charcoal border border-border-subtle rounded focus:border-primary-fixed-dim focus:ring-1 focus:ring-primary-fixed-dim text-primary placeholder-text-muted px-4 py-3 font-label-mono text-label-mono transition-colors" placeholder="12/25" type="text">
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2">CVC</label>
+<input class="w-full bg-surface-charcoal border border-border-subtle rounded focus:border-primary-fixed-dim focus:ring-1 focus:ring-primary-fixed-dim text-primary placeholder-text-muted px-4 py-3 font-label-mono text-label-mono transition-colors" placeholder="123" type="text">
+</div>
+</form>
+</section>
+</div>
+<!-- Right Column: Order Summary -->
+<div class="lg:col-span-5 relative">
+<div class="sticky top-28 bg-surface-panel border border-border-subtle rounded p-6 shadow-sm flex flex-col gap-6">
+<h2 class="font-headline-md text-headline-md text-primary border-b border-border-subtle pb-4">Order Summary</h2>
+<!-- Items -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-4 group">
+<div class="w-20 h-20 bg-surface-charcoal border border-border-subtle rounded overflow-hidden relative">
+<div class="bg-cover bg-center w-full h-full opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A sleek, matte black high-performance graphics card floating against a dark, minimalist background. Subtle emerald green LED accents illuminate the edges, conveying premium gaming technology and stealth luxury." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBJYLnXsljIb0GYu3PT3jqTSNLJMv4K0sDU4d5ALQesutuI0pASeXmXPkl2yk2DlyaAKXy-36TD7m-GcuzmwhQxVoDBCC-Qp038ZSmbAJCRiv6ofFHBTa2QDs1aApHGh5ySdue4a9d16XXOe5V4giwd1A7ddGKWgq3fH-Jowzp6gMq2N5A4zW4czQP5-5tjvmrzzVM8ytn0mtVqo1g2bRi787JLKSwahjqF5hKsdkKEIoAPtN1T7zDl')"></div>
+</div>
+<div class="flex-1">
+<h3 class="font-body-md text-body-md font-medium text-primary line-clamp-1">Enigma GPU RTX 4090 Black</h3>
+<p class="font-label-caps text-label-caps text-text-muted mt-1">Qty 1</p>
+</div>
+<span class="font-label-mono text-label-mono text-primary-fixed-dim">$1,599.00</span>
+</div>
+<div class="flex items-center gap-4 group">
+<div class="w-20 h-20 bg-surface-charcoal border border-border-subtle rounded overflow-hidden relative">
+<div class="bg-cover bg-center w-full h-full opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A futuristic mechanical gaming keyboard shown from a slight angle. The chassis is deep charcoal with sharp edges, and the keys are backlit with a sophisticated acid emerald green glow, sitting on a dark surface." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAPT_icz7vTIkuL4t4UnVMNWrEwvN6syMel2OpoW8m-5LUjub3C4dzdn2SpsGHs3RiMP3KtcLdEy0ByDv3cT-BxGdWhEetkXJgM3uR1aw7ryGROWGjiS-KMc8gWdz1LLCPkiPr-lfYkgqEuvZWx4HwfIHvGlD-GmwnuhVxEz-0b5gGm5dY-8uohiENpj3tFx_mdN5uhzrj2tn4swVCADMQxd6T7pSWKsAO0QDOK8UIrL6lmQUfw5tRK')"></div>
+</div>
+<div class="flex-1">
+<h3 class="font-body-md text-body-md font-medium text-primary line-clamp-1">Tactile Core Keyboard V2</h3>
+<p class="font-label-caps text-label-caps text-text-muted mt-1">Qty 1</p>
+</div>
+<span class="font-label-mono text-label-mono text-primary-fixed-dim">$249.00</span>
+</div>
+</div>
+<!-- Totals -->
+<div class="border-t border-border-subtle pt-4 flex flex-col gap-2">
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface-variant">
+<span>Subtotal</span>
+<span class="font-label-mono text-label-mono">$1,848.00</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface-variant">
+<span>Shipping</span>
+<span class="font-label-mono text-label-mono text-primary-fixed-dim">Free</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface-variant">
+<span>Taxes</span>
+<span class="font-label-mono text-label-mono">$147.84</span>
+</div>
+<div class="flex justify-between items-center mt-4 pt-4 border-t border-border-subtle">
+<span class="font-headline-md text-headline-md text-primary">Total</span>
+<span class="font-label-mono text-label-mono text-xl text-primary-fixed-dim">$1,995.84</span>
+</div>
+</div>
+<!-- Checkout Action -->
+<button class="w-full bg-primary-fixed-dim text-background font-label-caps text-label-caps py-4 rounded hover:scale-[1.02] active:scale-95 transition-all duration-200 flex justify-center items-center gap-2 relative overflow-hidden group" id="place-order-btn">
+<span class="relative z-10" id="btn-text">PLACE ORDER</span>
+<div class="loading-spinner hidden relative z-10" id="btn-spinner"></div>
+</button>
+<p class="font-label-caps text-label-caps text-text-muted text-center mt-2 flex items-center justify-center gap-1">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]" data-icon="lock">lock</span>
+                    Secure SSL Encrypted Checkout
+                </p>
+</div>
+</div>
+</main>
+<!-- Success Modal -->
+<div class="fixed inset-0 bg-background/90 backdrop-blur-sm z-[100] flex items-center justify-center hidden opacity-0 transition-opacity duration-500" id="success-modal">
+<div class="bg-surface-panel border border-border-subtle p-12 rounded max-w-lg w-full mx-4 flex flex-col items-center text-center transform scale-95 transition-transform duration-500" id="success-content">
+<div class="w-24 h-24 rounded-full bg-primary-fixed-dim/10 flex items-center justify-center mb-6">
+<span aria-hidden="true" class="material-symbols-outlined text-[48px] text-primary-fixed-dim" data-icon="check_circle">check_circle</span>
+</div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-2">Order Confirmed</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Your hardware is being initialized for deployment.</p>
+<div class="w-full bg-surface-charcoal border border-border-subtle p-4 rounded flex justify-between items-center mb-8">
+<span class="font-label-caps text-label-caps text-text-muted">Order Identifier</span>
+<span class="font-label-mono text-label-mono text-primary-fixed-dim">#ENX-89302-AA</span>
+</div>
+<button class="bg-transparent border border-primary-fixed-dim text-primary-fixed-dim font-label-caps text-label-caps py-3 px-8 rounded hover:bg-primary-fixed-dim/10 transition-colors" onclick="window.location.reload()">
+                RETURN TO SYSTEMS
+            </button>
+</div>
+</div>
+<!-- Footer from JSON -->
+<footer class="bg-surface-container-low text-primary-fixed-dim font-label-mono text-label-mono w-full border-t border-outline-variant flex flex-col md:flex-row justify-between items-center px-margin-desktop py-gutter gap-4">
+<div>© 2024 ENIGMA SYSTEMS. ALL RIGHTS RESERVED.</div>
+<div class="flex gap-4">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Shipping Info</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Warranty</a>
+</div>
+</footer>
+<script>
+        const placeOrderBtn = document.getElementById('place-order-btn');
+        const btnText = document.getElementById('btn-text');
+        const btnSpinner = document.getElementById('btn-spinner');
+        const successModal = document.getElementById('success-modal');
+        const successContent = document.getElementById('success-content');
+
+        placeOrderBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // Loading State
+            btnText.classList.add('hidden');
+            btnSpinner.classList.remove('hidden');
+            placeOrderBtn.classList.add('pointer-events-none', 'opacity-80');
+
+            // Simulate processing
+            setTimeout(() => {
+                // Show Success
+                successModal.classList.remove('hidden');
+                // Trigger reflow for animation
+                void successModal.offsetWidth;
+                
+                successModal.classList.remove('opacity-0');
+                successContent.classList.remove('scale-95');
+                successContent.classList.add('scale-100');
+                
+                // Reset button for demo purposes
+                btnText.classList.remove('hidden');
+                btnSpinner.classList.add('hidden');
+                placeOrderBtn.classList.remove('pointer-events-none', 'opacity-80');
+            }, 1500);
+        });
+    </script>
+</body></html>

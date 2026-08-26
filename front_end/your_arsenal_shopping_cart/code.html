@@ -1,0 +1,272 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Enigma - Shopping Cart</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Inter:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#7dde00",
+                        "secondary-container": "#29a378",
+                        "outline": "#89957a",
+                        "on-secondary-container": "#003120",
+                        "on-primary-fixed-variant": "#2a5000",
+                        "surface-variant": "#353534",
+                        "primary": "#ffffff",
+                        "surface-container-low": "#1c1b1b",
+                        "primary-container": "#8ffd00",
+                        "inverse-on-surface": "#313030",
+                        "tertiary-container": "#ebddfe",
+                        "on-secondary-fixed-variant": "#005138",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#6a607b",
+                        "surface": "#131313",
+                        "surface-bright": "#3a3939",
+                        "on-surface-variant": "#bfcbae",
+                        "on-tertiary-fixed": "#1f172f",
+                        "surface-tint": "#7dde00",
+                        "border-subtle": "#2a2a2a",
+                        "surface-container": "#201f1f",
+                        "surface-container-highest": "#353534",
+                        "on-primary-container": "#3d7100",
+                        "primary-fixed": "#8ffd00",
+                        "surface-dim": "#131313",
+                        "surface-charcoal": "#121212",
+                        "on-tertiary": "#352c45",
+                        "secondary": "#6adbab",
+                        "on-background": "#e5e2e1",
+                        "on-primary": "#1b3700",
+                        "secondary-fixed-dim": "#6adbab",
+                        "tertiary": "#ffffff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#003826",
+                        "text-muted": "#888888",
+                        "inverse-surface": "#e5e2e1",
+                        "on-error": "#690005",
+                        "outline-variant": "#3f4a34",
+                        "inverse-primary": "#396a00",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#ebddfe",
+                        "text-primary": "#FFFFFF",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed": "#87f8c6",
+                        "on-secondary-fixed": "#002114",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-panel": "#1a1a1a",
+                        "background": "#131313",
+                        "on-primary-fixed": "#0d2000",
+                        "on-tertiary-fixed-variant": "#4c425c",
+                        "tertiary-fixed-dim": "#cec1e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "container-max": "1440px",
+                        "margin-mobile": "20px",
+                        "section-gap": "120px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Outfit"],
+                        "headline-lg": ["Outfit"],
+                        "display-lg": ["Outfit"],
+                        "label-mono": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Outfit"],
+                        "headline-md": ["Outfit"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-mono": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0a0a0a;
+            color: #e5e2e1;
+        }
+        .btn-primary {
+            background-color: #90ff00;
+            color: #0a0a0a;
+            transition: transform 0.2s ease;
+        }
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(144, 255, 0, 0.15);
+        }
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid #90ff00;
+            color: #90ff00;
+            transition: all 0.2s ease;
+        }
+        .btn-secondary:hover {
+            background-color: rgba(144, 255, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md text-body-md">
+<!-- TopNavBar -->
+<nav class="bg-surface/80 backdrop-blur-md fixed top-0 w-full z-50 border-b border-outline-variant flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 w-full flat no shadows">
+<div class="flex items-center gap-4">
+<img alt="ENIGMA" class="w-10 h-10 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3YsZfjx9vNU4e_8EVPAJ5Qby2I6cUn48Cs4cokdl5hpihMYH11f42SbP9wPNl-pzR8--lwY8SbLtct9FhQbkSY5Giso5HDISHYnQ0AU5Py8K0q30T0cnQ44RCGCgnOsFx87BdjNxT8ApBBamJzWorKI9dWwHMKyN0TwpxLL5MjATphnb8m0kqHRa0S0Z1tAtvM0nUyWmneAyFflZ0o2SzedxTKt9rk59LK8IWRvDbYh7hXzXfSFOE">
+<span class="font-headline-md text-headline-md font-bold tracking-tighter text-primary">ENIGMA</span>
+</div>
+<div class="hidden md:flex gap-8 font-label-caps text-label-caps">
+<a class="text-primary hover:text-primary-fixed-dim transition-colors transition-all duration-200 scale-102 active:scale-95 transition-transform" href="#">Systems</a>
+<a class="text-primary hover:text-primary-fixed-dim transition-colors transition-all duration-200 scale-102 active:scale-95 transition-transform" href="#">Components</a>
+<a class="text-primary hover:text-primary-fixed-dim transition-colors transition-all duration-200 scale-102 active:scale-95 transition-transform" href="#">Peripherals</a>
+<a class="text-primary hover:text-primary-fixed-dim transition-colors transition-all duration-200 scale-102 active:scale-95 transition-transform" href="#">Exclusives</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-primary-fixed-dim border-b-2 border-primary-fixed-dim pb-1 hover:text-primary-fixed-dim transition-all duration-200 scale-102 active:scale-95 transition-transform flex items-center">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+</button>
+<button class="text-primary hover:text-primary-fixed-dim transition-colors transition-all duration-200 scale-102 active:scale-95 transition-transform flex items-center">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</nav>
+<!-- Main Content: Shopping Cart -->
+<main class="flex-grow pt-32 pb-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+<div class="mb-12">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary mb-2">Checkout</h1>
+<p class="text-text-muted font-body-md text-body-md">Review your high-performance gear before finalizing.</p>
+</div>
+<div class="flex flex-col lg:flex-row gap-12">
+<!-- Cart Items List -->
+<div class="w-full lg:w-2/3 flex flex-col gap-6">
+<!-- Product 1 -->
+<div class="bg-surface-panel border border-border-subtle rounded flex p-4 md:p-6 gap-6 relative group">
+<div class="w-24 h-24 md:w-32 md:h-32 flex-shrink-0 bg-surface-charcoal border border-border-subtle rounded flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A sleek, high-end mechanical gaming keyboard resting on a dark, matte surface. The keyboard features premium, minimalist keycaps with subtle, razor-sharp edge lighting emitting a toxic acid green glow. The scene is shot with stark, dramatic lighting, emphasizing the geometric precision and premium build quality of the hardware against a deep black background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLRfhJ7JfA_tNMuXGt39Gshl_pVUTi201ufQeY_v6s5nfZIfAXMWziSsdhCCHafgVptOKJOKNxpFqyPMKvSghlo5d_mUud1-k2FhAK_y1aR5sxbjD4c6GKwW8hT5ZlAE_Z0w49hxNhGSSM8u_ZH4S3AsMWhPw5Ttwm7utezyrpP1eFDAN6K90kXkFeqUqBM_GWTWDHYhoLzPdc9JQ8ED00HfKe-In1vCWAfTlxlF_TgroDmhwtwodJ">
+</div>
+<div class="flex flex-col justify-between flex-grow">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-primary">NEXUS PRO Keyboard</h3>
+<button class="text-text-muted hover:text-error transition-colors" title="Remove">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<p class="font-label-mono text-label-mono text-primary-fixed-dim">$249.00</p>
+<p class="font-body-md text-body-md text-text-muted mt-2 hidden md:block">Acid Emerald Switches • Stealth Black</p>
+</div>
+<div class="flex items-center gap-4 mt-4">
+<div class="flex items-center bg-surface-charcoal border border-border-subtle rounded">
+<button class="px-3 py-1 text-text-muted hover:text-primary transition-colors">-</button>
+<span class="font-label-mono text-label-mono w-8 text-center">1</span>
+<button class="px-3 py-1 text-text-muted hover:text-primary transition-colors">+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="bg-surface-panel border border-border-subtle rounded flex p-4 md:p-6 gap-6 relative group">
+<div class="w-24 h-24 md:w-32 md:h-32 flex-shrink-0 bg-surface-charcoal border border-border-subtle rounded flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A high-performance gaming mouse with a minimalist, ergonomic design. The mouse is matte black, sitting on a dark metallic surface. It features a single, sharp strip of vivid emerald green LED lighting slicing across its body. The lighting is cinematic, casting deep shadows that highlight the mouse's aggressive yet stealthy silhouette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuh74cByVW5SME3G9I8geA51WXlRVDev4QW3WADeSta8q4qczaaSx766yDC2YwS041Z6cVNtjmxmYNAtzfM8z8tf6MPuSGvMJBNW4HKZHgizntu7sAYdV5erFrmdH5TT3BzQzt5ufsiap1OZek41UY-4XxXPi1nKKCPFYWnf0ho0jUQ4CxqmauH9Z5XLS6ZXkjeSIQE_httlQj0fQ0Ms13qAcWaVh-O_LeqAvRo0AT-EIgMM7nmxAp">
+</div>
+<div class="flex flex-col justify-between flex-grow">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-primary">SPECTER M1 Mouse</h3>
+<button class="text-text-muted hover:text-error transition-colors" title="Remove">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<p class="font-label-mono text-label-mono text-primary-fixed-dim">$129.00</p>
+<p class="font-body-md text-body-md text-text-muted mt-2 hidden md:block">8000Hz Polling • Carbon Finish</p>
+</div>
+<div class="flex items-center gap-4 mt-4">
+<div class="flex items-center bg-surface-charcoal border border-border-subtle rounded">
+<button class="px-3 py-1 text-text-muted hover:text-primary transition-colors">-</button>
+<span class="font-label-mono text-label-mono w-8 text-center">2</span>
+<button class="px-3 py-1 text-text-muted hover:text-primary transition-colors">+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Summary -->
+<div class="w-full lg:w-1/3">
+<div class="bg-surface-panel border border-border-subtle rounded p-6 sticky top-28">
+<h2 class="font-headline-md text-headline-md text-primary mb-6">Summary</h2>
+<div class="space-y-4 font-label-mono text-label-mono mb-6">
+<div class="flex justify-between text-on-surface">
+<span>Subtotal</span>
+<span>$507.00</span>
+</div>
+<div class="flex justify-between text-on-surface">
+<span>Shipping</span>
+<span>Calculated at next step</span>
+</div>
+<div class="flex justify-between text-text-muted">
+<span>Taxes</span>
+<span>Calculated at next step</span>
+</div>
+<div class="h-px bg-border-subtle my-4"></div>
+<div class="flex justify-between text-primary font-bold text-lg">
+<span>Total</span>
+<span class="text-primary-fixed-dim">$507.00</span>
+</div>
+</div>
+<button class="w-full btn-primary font-label-caps text-label-caps py-4 rounded uppercase tracking-widest flex items-center justify-center gap-2">
+                        Proceed to Checkout
+                        <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<div class="mt-6 flex items-center justify-center gap-2 text-text-muted font-label-mono text-label-mono text-xs">
+<span class="material-symbols-outlined text-sm" data-icon="lock">lock</span>
+                        Secure Encrypted Checkout
+                    </div>
+</div>
+</div>
+</div>
+<!-- Empty State Example (Hidden by default, structure provided) -->
+<!-- 
+        <div class="flex flex-col items-center justify-center py-24 text-center">
+            <span class="material-symbols-outlined text-6xl text-border-subtle mb-6" data-icon="remove_shopping_cart">remove_shopping_cart</span>
+            <h2 class="font-headline-md text-headline-md text-primary mb-2">Your loadout is empty</h2>
+            <p class="text-text-muted font-body-md text-body-md mb-8 max-w-md">Equip yourself with precision-engineered hardware before heading into the fray.</p>
+            <button class="btn-secondary font-label-caps text-label-caps py-3 px-8 rounded uppercase tracking-widest">
+                Return to Arsenal
+            </button>
+        </div> 
+        -->
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant w-full flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop py-gutter gap-4 mt-section-gap flat">
+<div class="font-headline-md text-headline-md text-primary">ENIGMA</div>
+<div class="flex gap-6 font-label-mono text-label-mono">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Shipping Info</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Warranty</a>
+</div>
+<div class="text-text-muted font-label-caps text-label-caps text-xs tracking-widest">
+            © 2024 ENIGMA SYSTEMS. ALL RIGHTS RESERVED.
+        </div>
+</footer>
+</body></html>

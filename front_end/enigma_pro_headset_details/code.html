@@ -1,0 +1,222 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Enigma Headset - Product Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#7dde00",
+                        "secondary-container": "#29a378",
+                        "outline": "#89957a",
+                        "on-secondary-container": "#003120",
+                        "on-primary-fixed-variant": "#2a5000",
+                        "surface-variant": "#353534",
+                        "primary": "#ffffff",
+                        "surface-container-low": "#1c1b1b",
+                        "primary-container": "#8ffd00",
+                        "inverse-on-surface": "#313030",
+                        "tertiary-container": "#ebddfe",
+                        "on-secondary-fixed-variant": "#005138",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#6a607b",
+                        "surface": "#131313",
+                        "surface-bright": "#3a3939",
+                        "on-surface-variant": "#bfcbae",
+                        "on-tertiary-fixed": "#1f172f",
+                        "surface-tint": "#7dde00",
+                        "border-subtle": "#2a2a2a",
+                        "surface-container": "#201f1f",
+                        "surface-container-highest": "#353534",
+                        "on-primary-container": "#3d7100",
+                        "primary-fixed": "#8ffd00",
+                        "surface-dim": "#131313",
+                        "surface-charcoal": "#121212",
+                        "on-tertiary": "#352c45",
+                        "secondary": "#6adbab",
+                        "on-background": "#e5e2e1",
+                        "on-primary": "#1b3700",
+                        "secondary-fixed-dim": "#6adbab",
+                        "tertiary": "#ffffff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#003826",
+                        "text-muted": "#888888",
+                        "inverse-surface": "#e5e2e1",
+                        "on-error": "#690005",
+                        "outline-variant": "#3f4a34",
+                        "inverse-primary": "#396a00",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#ebddfe",
+                        "text-primary": "#FFFFFF",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed": "#87f8c6",
+                        "on-secondary-fixed": "#002114",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-panel": "#1a1a1a",
+                        "background": "#131313",
+                        "on-primary-fixed": "#0d2000",
+                        "on-tertiary-fixed-variant": "#4c425c",
+                        "tertiary-fixed-dim": "#cec1e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "container-max": "1440px",
+                        "margin-mobile": "20px",
+                        "section-gap": "120px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Outfit"],
+                        "headline-lg": ["Outfit"],
+                        "display-lg": ["Outfit"],
+                        "label-mono": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Outfit"],
+                        "headline-md": ["Outfit"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-mono": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(144, 255, 0, 0.15);
+        }
+        .btn-primary {
+            background-color: #90ff00;
+            color: #0a0a0a;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(144, 255, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md min-h-screen flex flex-col antialiased">
+<!-- Top Navigation (Shell logic: Suppressed navigation links for transactional intent, but keeping brand anchor) -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20">
+<div class="flex items-center gap-4">
+<a class="flex items-center gap-2 hover:opacity-80 transition-opacity" href="#">
+<img alt="Enigma Logo" class="w-8 h-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3YsZfjx9vNU4e_8EVPAJ5Qby2I6cUn48Cs4cokdl5hpihMYH11f42SbP9wPNl-pzR8--lwY8SbLtct9FhQbkSY5Giso5HDISHYnQ0AU5Py8K0q30T0cnQ44RCGCgnOsFx87BdjNxT8ApBBamJzWorKI9dWwHMKyN0TwpxLL5MjATphnb8m0kqHRa0S0Z1tAtvM0nUyWmneAyFflZ0o2SzedxTKt9rk59LK8IWRvDbYh7hXzXfSFOE">
+<span class="font-headline-md text-headline-md font-bold tracking-tighter text-primary">ENIGMA</span>
+</a>
+</div>
+<a class="flex items-center gap-2 text-primary hover:text-primary-fixed-dim transition-colors font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+            BACK TO STORE
+        </a>
+</header>
+<!-- Main Content -->
+<main class="flex-grow pt-28 pb-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Product Imagery (Gallery) -->
+<div class="md:col-span-7 flex flex-col gap-4">
+<div class="w-full aspect-[4/3] bg-surface-panel border border-border-subtle rounded flex items-center justify-center overflow-hidden group">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A highly detailed, cinematic studio shot of a premium, matte black gaming headset floating in a void-like dark space. The lighting is dramatic, with a sharp rim light highlighting the precise geometric angles of the earcups. A subtle, high-intensity acid green glow emits from a small LED detail on the side. The overall aesthetic is minimalist, stealth-luxury, and technologically advanced, fitting a high-end e-commerce store." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDvQd9ERQmbU_VsgfoRKUWNJ7n8tvbWqGV_CNdSmng4VJS6PP_jnnlwUfN5N2GMgAItcKemnUVNXU8CP2DQvqBdWkajM-ZWS9jIO-q3LgZLc1MO_xZHW0ci5KQwkfbqkcqQX0q7aFo3v-kE850I-7n0QFvjlpf9Bx4bBNJEivAO0hE63R8eUuUA8sLNb1oQix0rSfcK0QVtjWeHgHrAGmEiG7t946LmFNA8kFbnE8ie3MAYXTI0szvu')"></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="w-full aspect-square bg-surface-panel border border-border-subtle rounded overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="A macro close-up shot of the ear cushion and hinge mechanism of a premium matte black gaming headset. The texture of the memory foam and the brushed metal of the hinge are captured with crisp precision. The lighting is moody and directional, emphasizing the high-quality materials and craftsmanship. The aesthetic is sophisticated and industrial." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA4TCxEAzkTJIry8M-ZbPkCm-Ivn3hVTHmIW4AmXQJQ0x7HUnYCrYL2LxsHbTvkM0agFJDFe_3dFalimaVzWONtWi86U7g1fMgcWSeRpC3l6tfpHQK_7LgWSW1odD27rIYwq1NRBmtNGsBOAm0wYPRHwmSYo5rdVdmZNZmK-VuJAmGtsGK6b9yUCqe5opmSEIWABLWSxjHhZ1NSbIMCcVN1uo3w4TPQe82WiAhOY8WyiWg9pUaPeZnj')"></div>
+</div>
+<div class="w-full aspect-square bg-surface-panel border border-border-subtle rounded overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="A high-contrast, dramatic shot of a premium matte black gaming headset angled to show the boom microphone. The background is a deep, immersive black (#0a0a0a). A singular, sharp spotlight illuminates the sleek lines of the microphone and the subtle geometric branding on the earcup. The image conveys precision and high-performance communication." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCw8jVi9dvdfnXUC7Gl5fNShm4Qx53FXySvaWabAWc_aZ4BNZbi3OKgO7LIbpVFTT_3f87wfzb5pmTm2eeYhId8pPnDXxBTDvwfH2kp5k7yPaVly6qDUUDfIypQXHUxnIB2QjOdCHr4wsE1ZypywldPQj72RZMwcGD2CyVcWTKowNuCEKvJpM2FZoFQTO7LvccL6Nrg2wH_W1TMP1wJlxdSDVedmGbnJs_5c8eGtlKIUGIhIAPEReA5')"></div>
+</div>
+</div>
+</div>
+<!-- Product Details Panel -->
+<div class="md:col-span-5 flex flex-col justify-start pt-4 md:pl-8">
+<div class="mb-6 flex items-center gap-2">
+<span class="inline-flex items-center justify-center bg-surface-panel border border-border-subtle px-3 py-1 rounded font-label-caps text-label-caps text-primary tracking-widest">
+<span class="w-2 h-2 rounded-full bg-primary-fixed-dim mr-2"></span>
+                        IN STOCK
+                    </span>
+<span class="text-text-muted font-label-mono text-label-mono">Only 5 left</span>
+</div>
+<h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary mb-2 text-glow">E-7 QUANTUM HEADSET</h1>
+<div class="font-label-mono text-label-mono text-primary-fixed-dim text-2xl mb-8">
+                    $ 299.00
+                </div>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 border-b border-border-subtle pb-8">
+                    Engineered for absolute acoustic supremacy. The E-7 Quantum delivers spatial audio with pinpoint precision, encased in a stealth-luxury chassis designed for marathon endurance. Silence the noise; command the soundscape.
+                </p>
+<!-- Configuration / Actions -->
+<div class="flex flex-col gap-6 mb-12">
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-text-muted">QUANTITY</label>
+<div class="flex items-center w-32 h-12 bg-surface-charcoal border border-border-subtle rounded-sm">
+<button aria-label="Decrease quantity" class="w-10 h-full flex items-center justify-center text-primary hover:text-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<input aria-label="Quantity" class="flex-grow text-center bg-transparent border-none text-primary font-label-mono focus:ring-0 focus:outline-none" type="text" value="1">
+<button aria-label="Increase quantity" class="w-10 h-full flex items-center justify-center text-primary hover:text-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<button class="btn-primary w-full h-14 flex items-center justify-center font-label-caps text-label-caps tracking-[0.15em] rounded-sm uppercase">
+                        ADD TO CART
+                        <span class="material-symbols-outlined ml-2" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+</button>
+</div>
+<!-- Technical Specs Accordion (Simplified) -->
+<div class="flex flex-col border-t border-border-subtle">
+<div class="py-4 border-b border-border-subtle flex justify-between items-center cursor-pointer group">
+<span class="font-label-caps text-label-caps text-primary group-hover:text-primary-fixed-dim transition-colors">TECHNICAL SPECIFICATIONS</span>
+<span class="material-symbols-outlined text-primary group-hover:text-primary-fixed-dim transition-colors">expand_more</span>
+</div>
+<div class="py-4 text-on-surface-variant font-body-md text-body-md grid grid-cols-2 gap-y-2">
+<span class="text-text-muted">Drivers</span>
+<span>50mm Neodymium</span>
+<span class="text-text-muted">Frequency</span>
+<span>15Hz - 25kHz</span>
+<span class="text-text-muted">Connection</span>
+<span>2.4GHz Wireless / USB-C</span>
+<span class="text-text-muted">Battery</span>
+<span>48 Hours</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant w-full flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop py-gutter gap-4 mt-auto">
+<span class="font-headline-md text-headline-md text-primary">ENIGMA</span>
+<div class="flex gap-4 font-label-mono text-label-mono text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Shipping Info</a>
+<a class="hover:text-primary transition-colors" href="#">Warranty</a>
+</div>
+<span class="font-label-mono text-label-mono text-primary-fixed-dim">© 2024 ENIGMA SYSTEMS. ALL RIGHTS RESERVED.</span>
+</footer>
+</body></html>

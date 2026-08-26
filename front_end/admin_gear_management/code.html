@@ -1,0 +1,215 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ENIGMA - Add Product</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#7dde00",
+                        "secondary-container": "#29a378",
+                        "outline": "#89957a",
+                        "on-secondary-container": "#003120",
+                        "on-primary-fixed-variant": "#2a5000",
+                        "surface-variant": "#353534",
+                        "primary": "#ffffff",
+                        "surface-container-low": "#1c1b1b",
+                        "primary-container": "#8ffd00",
+                        "inverse-on-surface": "#313030",
+                        "tertiary-container": "#ebddfe",
+                        "on-secondary-fixed-variant": "#005138",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#6a607b",
+                        "surface": "#131313",
+                        "surface-bright": "#3a3939",
+                        "on-surface-variant": "#bfcbae",
+                        "on-tertiary-fixed": "#1f172f",
+                        "surface-tint": "#7dde00",
+                        "border-subtle": "#2a2a2a",
+                        "surface-container": "#201f1f",
+                        "surface-container-highest": "#353534",
+                        "on-primary-container": "#3d7100",
+                        "primary-fixed": "#8ffd00",
+                        "surface-dim": "#131313",
+                        "surface-charcoal": "#121212",
+                        "on-tertiary": "#352c45",
+                        "secondary": "#6adbab",
+                        "on-background": "#e5e2e1",
+                        "on-primary": "#1b3700",
+                        "secondary-fixed-dim": "#6adbab",
+                        "tertiary": "#ffffff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#003826",
+                        "text-muted": "#888888",
+                        "inverse-surface": "#e5e2e1",
+                        "on-error": "#690005",
+                        "outline-variant": "#3f4a34",
+                        "inverse-primary": "#396a00",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#ebddfe",
+                        "text-primary": "#FFFFFF",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed": "#87f8c6",
+                        "on-secondary-fixed": "#002114",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-panel": "#1a1a1a",
+                        "background": "#131313",
+                        "on-primary-fixed": "#0d2000",
+                        "on-tertiary-fixed-variant": "#4c425c",
+                        "tertiary-fixed-dim": "#cec1e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "container-max": "1440px",
+                        "margin-mobile": "20px",
+                        "section-gap": "120px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Outfit"],
+                        "headline-lg": ["Outfit"],
+                        "display-lg": ["Outfit"],
+                        "label-mono": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Outfit"],
+                        "headline-md": ["Outfit"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-mono": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom Checkbox/Toggle Styles */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #8ffd00;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #8ffd00;
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(100%);
+            border-color: white;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen flex flex-col">
+<!-- Focused Task Header -->
+<header class="w-full border-b border-border-subtle bg-surface/80 backdrop-blur-md sticky top-0 z-50">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-20 flex justify-between items-center">
+<div class="flex items-center gap-4">
+<img alt="Enigma Logo" class="w-10 h-10 object-contain rounded-DEFAULT" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3YsZfjx9vNU4e_8EVPAJ5Qby2I6cUn48Cs4cokdl5hpihMYH11f42SbP9wPNl-pzR8--lwY8SbLtct9FhQbkSY5Giso5HDISHYnQ0AU5Py8K0q30T0cnQ44RCGCgnOsFx87BdjNxT8ApBBamJzWorKI9dWwHMKyN0TwpxLL5MjATphnb8m0kqHRa0S0Z1tAtvM0nUyWmneAyFflZ0o2SzedxTKt9rk59LK8IWRvDbYh7hXzXfSFOE">
+<h1 class="font-headline-md text-headline-md text-text-primary tracking-tighter">ADD COMPONENT</h1>
+</div>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-text-primary transition-colors duration-200 group">
+<span class="material-symbols-outlined text-[20px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+<span class="font-label-caps text-label-caps">CANCEL</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
+<form class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Primary Details -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- Basic Info Card -->
+<div class="bg-surface-panel border border-border-subtle rounded-DEFAULT p-6 md:p-8 flex flex-col gap-6">
+<h2 class="font-headline-md text-headline-md text-text-primary border-b border-border-subtle pb-4">SPECIFICATIONS</h2>
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="product-name">COMPONENT NAME</label>
+<input class="bg-surface-charcoal border border-border-subtle rounded-DEFAULT px-4 py-3 text-text-primary font-body-md focus:outline-none focus:border-primary-fixed-dim focus:ring-1 focus:ring-primary-fixed-dim transition-colors placeholder:text-text-muted" id="product-name" placeholder="e.g., ENIGMA Core X9 Processor" type="text">
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="product-desc">TECHNICAL DESCRIPTION</label>
+<textarea class="bg-surface-charcoal border border-border-subtle rounded-DEFAULT px-4 py-3 text-text-primary font-body-md focus:outline-none focus:border-primary-fixed-dim focus:ring-1 focus:ring-primary-fixed-dim transition-colors placeholder:text-text-muted resize-y" id="product-desc" placeholder="Detail the technical specifications and architectural advantages..." rows="5"></textarea>
+</div>
+</div>
+<!-- Pricing & Inventory Card -->
+<div class="bg-surface-panel border border-border-subtle rounded-DEFAULT p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="product-price">UNIT PRICE (USD)</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-4 text-error font-label-mono text-label-mono">$</span>
+<!-- Error State Applied Here -->
+<input class="bg-surface-charcoal border border-error rounded-DEFAULT w-full pl-8 pr-4 py-3 text-error font-label-mono text-label-mono focus:outline-none focus:ring-1 focus:ring-error transition-colors placeholder:text-error/50" id="product-price" placeholder="0.00" type="text" value="">
+</div>
+<p class="font-label-mono text-[12px] text-error flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">error</span>
+                            Price is required to activate component listing.
+                        </p>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="product-stock">STOCK ALLOCATION</label>
+<input class="bg-surface-charcoal border border-border-subtle rounded-DEFAULT px-4 py-3 text-text-primary font-label-mono text-label-mono focus:outline-none focus:border-primary-fixed-dim focus:ring-1 focus:ring-primary-fixed-dim transition-colors placeholder:text-text-muted" id="product-stock" placeholder="0" type="number">
+</div>
+</div>
+</div>
+<!-- Right Column: Media & Actions -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Image Upload -->
+<div class="bg-surface-panel border border-border-subtle rounded-DEFAULT p-6 flex flex-col gap-4 h-64">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant flex justify-between items-center">
+                        VISUAL ASSETS
+                        <span class="font-label-mono text-[10px] text-text-muted">0/5</span>
+</h2>
+<div class="flex-grow border-2 border-dashed border-border-subtle hover:border-primary-fixed-dim bg-surface-charcoal rounded-DEFAULT flex flex-col items-center justify-center gap-3 cursor-pointer transition-colors group">
+<span class="material-symbols-outlined text-[32px] text-on-surface-variant group-hover:text-primary-fixed-dim transition-colors">cloud_upload</span>
+<div class="text-center">
+<p class="font-body-md text-text-primary text-sm">Drag &amp; drop high-res imagery</p>
+<p class="font-label-mono text-[11px] text-text-muted mt-1">PNG, JPG up to 10MB</p>
+</div>
+</div>
+</div>
+<!-- Status Toggle -->
+<div class="bg-surface-panel border border-border-subtle rounded-DEFAULT p-6">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-label-caps text-label-caps text-text-primary">AVAILABILITY STATUS</h3>
+<p class="font-body-md text-sm text-text-muted mt-1">Toggle global visibility</p>
+</div>
+<div class="relative inline-block w-12 h-6 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-background border-4 border-surface-variant appearance-none cursor-pointer z-10 transition-transform duration-200 ease-in-out" id="status-toggle" name="toggle" type="checkbox">
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer transition-colors duration-200 ease-in-out" for="status-toggle"></label>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary-fixed-dim animate-pulse"></div>
+<span class="font-label-mono text-label-mono text-primary-fixed-dim">ACTIVE / IN STOCK</span>
+</div>
+</div>
+<!-- Action Button -->
+<div class="mt-auto pt-6">
+<button class="w-full bg-primary-fixed text-[#0a0a0a] font-label-caps text-label-caps py-4 rounded-DEFAULT hover:scale-[1.02] hover:bg-primary-fixed-dim transition-all duration-200 shadow-[0_0_20px_rgba(143,253,0,0.15)] flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                        INITIALIZE COMPONENT
+                    </button>
+</div>
+</div>
+</form>
+</main>
+</body></html>
