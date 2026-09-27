@@ -32,7 +32,7 @@ public class Login_service {
 
     BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
-    public UserRespDTO save(RegisterReqDTO dto) {
+    public UserRespDTO  save(RegisterReqDTO dto) {
 
         Gamers gamer = UserMapper.toEntity(dto);
         

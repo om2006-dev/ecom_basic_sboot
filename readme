@@ -3,7 +3,7 @@
 Enigma is a full-stack gaming gear e-commerce website with a Spring Boot REST
 API and a React/Vite frontend. It provides authenticated shopping, server-side
 carts and orders, admin product management, image uploads, Google OAuth2, JWT
-security, and an optional Gemini-powered assistant.
+security, and an optional Google GenAI-powered assistant.
 
 ## Project structure
 
@@ -73,13 +73,18 @@ JWT_SECRET=<long-random-secret>
 GOOGLE_CLIENT_ID=<optional-google-client-id>
 GOOGLE_CLIENT_SECRET=<optional-google-client-secret>
 GEMINI_API_KEY=<optional-gemini-api-key>
+FRONTEND_URL=http://localhost:3000
+OAUTH_REDIRECT_URI=http://localhost:3000/backend/login/oauth2/code/google
 ```
 
 Create the `spring_security` database before starting the backend. Hibernate
-uses `ddl-auto=update` for local development.
+uses `ddl-auto=update`. The local JWT secret fallback is for development only;
+the `prod` profile requires `JWT_SECRET`, database credentials, and OAuth
+redirect/return URLs from the environment.
 
-Google OAuth2 and Gemini chat are optional; the core username/password
-shopping flow works without them.
+Google OAuth2 and the Google GenAI-backed chat are optional; the core
+username/password shopping flow works without them. Google credentials are
+placeholders unless configured with valid OAuth client credentials.
 
 ## Run Enigma locally
 
@@ -102,6 +107,60 @@ npm run dev
 
 The Enigma website runs at `http://localhost:3000`. Vite proxies API and OAuth
 requests to the backend during development.
+
+## Build separate Docker images
+
+The API and website have separate multi-stage Dockerfiles:
+
+```powershell
+docker build -t enigma-backend:latest .\back_end
+docker build --build-arg VITE_API_URL=/backend -t enigma-frontend:latest .\front_end
+```
+
+The frontend image serves the Vite build with Nginx. Nginx reverse-proxies
+`/backend/*` to the backend container, so the browser never needs the
+backend's private container address. `VITE_API_URL` is baked into the
+frontend at image build time and is a URL/path, never a secret. Google login
+is hidden by default; to show the button, enable it with
+`--build-arg VITE_GOOGLE_OAUTH_ENABLED=true` and configure the backend's real
+Google OAuth credentials.
+
+## Run the full Docker Compose stack
+
+Compose starts the frontend, backend, and MySQL. MySQL is not published on a
+host port and its data is stored under `.docker/mysql` by default.
+
+```powershell
+Copy-Item .env.example .env
+# Edit .env: replace both database passwords and JWT_SECRET with unique values.
+New-Item -ItemType Directory -Force .docker\mysql
+docker compose up --build -d
+```
+
+Open `http://localhost`. Stop containers without deleting database data with
+`docker compose down`; do not remove `.docker/mysql` if you want to preserve
+the database. For local Google OAuth, use valid credentials and register the
+callback URL `http://localhost/backend/login/oauth2/code/google`.
+
+## AWS EC2 demo deployment
+
+The Compose setup can run on a single EC2 instance for a portfolio/demo.
+Attach a separate EBS volume, format and mount it (for example at
+`/srv/enigma`), create `/srv/enigma/mysql`, then set
+`MYSQL_DATA_PATH=/srv/enigma/mysql` in `.env`. Run the same Compose command on
+the instance after installing Docker Compose. The EBS mount must be active
+before starting MySQL. Restrict SSH ingress to your IP; expose only the web
+ports you need, and never expose MySQL port 3306 publicly.
+
+Set strong unique secrets in `.env`. For Google OAuth, use real client
+credentials, set `VITE_GOOGLE_OAUTH_ENABLED=true` (then rebuild the frontend),
+set `FRONTEND_URL` to the public HTTPS URL, set
+`OAUTH_REDIRECT_URI` to
+`https://<your-domain>/backend/login/oauth2/code/google`, and register that
+exact redirect URI with Google. Configure HTTPS before using login on the
+public internet. Take EBS snapshots/database backups; persistence is not a
+backup. AWS compute, EBS, and data transfer may incur charges. This single-EC2
+layout is not highly available or a managed production database.
 
 ## API overview
 

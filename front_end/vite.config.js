@@ -7,6 +7,11 @@ export default defineConfig({
   server: {
     port: 3000,
     proxy: {
+      '/backend': {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/backend/, ''),
+      },
       '/auth': 'http://localhost:8080',
       '/register': 'http://localhost:8080',
       '/getall': 'http://localhost:8080',

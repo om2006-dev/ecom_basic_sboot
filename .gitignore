@@ -18,6 +18,7 @@ back_end/.idea/
 .env
 .env.*
 !.env.example
+/.docker/mysql/
 
 # OS files
 .DS_Store

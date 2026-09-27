@@ -3,6 +3,7 @@ package org.telusko.e_commmerce_proj.servlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
@@ -20,6 +21,9 @@ public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
     private final Login login;
 
     private final JwtService jwtService;
+
+    @Value("${app.frontend-url}")
+    private String frontendUrl;
 
     @Override
     public void onAuthenticationSuccess(
@@ -52,7 +56,7 @@ public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
         );
 
         response.sendRedirect(
-                "http://localhost:3000/oauth-success?token=" + token
+                frontendUrl.replaceAll("/+$", "") + "/oauth-success?token=" + token
         );
     }
 }
