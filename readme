@@ -1,225 +1,204 @@
-# Enigma
+# Enigma — E-Commerce Engine & Storefront
 
-Enigma is a full-stack gaming gear e-commerce website with a Spring Boot REST
-API and a React/Vite frontend. It provides authenticated shopping, server-side
-carts and orders, admin product management, image uploads, Google OAuth2, JWT
-security, and an optional Google GenAI-powered assistant.
+![Java 21](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.1-brightgreen?logo=springboot)
+![Spring Security](https://img.shields.io/badge/Spring%20Security-JWT%20%2B%20OAuth2-green?logo=springsecurity)
+![Google GenAI](https://img.shields.io/badge/Google%20GenAI-Gemini%20API-blue?logo=google)
+![MySQL](https://img.shields.io/badge/MySQL-8.4-blue?logo=mysql)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react)
+![Docker](https://img.shields.io/badge/Docker-Multi--Stage%20Compose-2496ED?logo=docker)
 
-## Project structure
+Enigma is a full-stack tactical gaming gear e-commerce platform engineered with a **Spring Boot 3.5 (Java 21)** REST API backend and a **React 18 / Vite** frontend. The system implements production-grade security, transactional consistency, AI-powered customer assistance, and containerized deployment.
+
+---
+
+## 🌟 Key Highlights & Engineering Features
+
+### 🔐 Google OAuth2 & Stateless JWT Security
+- **Dual Authentication Vectors:** Supports standard username/password authentication (BCrypt strength 10) and seamless Google OAuth2 sign-in.
+- **Stateless Architecture:** Configured with `SessionCreationPolicy.STATELESS`. Incoming requests pass through a custom `JWTFilter` validating HMAC-SHA signed claims and injecting authorization context.
+- **Role-Based Access Control (RBAC):** Fine-grained method and URL-level security distinguishing customer operations (`ROLE_USER`) from catalog management (`ROLE_ADMIN`).
+
+### ⚡ Transactional Checkout with Idempotency Controls
+- **Idempotency Safeguards:** Checkout operations accept a client-generated `idempotencyKey` scoped to the authenticated user (`findByUserAndIdempotencyKey`). Duplicate or re-transmitted requests safely return the confirmed order without double-charging or corrupting state.
+- **ACID Transaction Boundaries:** Wrapped under `@Transactional` with atomic database-level stock decrements (`Store.decrementStock`) to prevent race conditions and overselling under concurrent load.
+- **Inventory Restoration:** Order cancellations atomically restore inventory stock levels.
+
+### 🤖 Dedicated Google GenAI Assistant Service
+- **Intelligent Shopping Assistant:** Encapsulated in a dedicated backend service (`AiAssistantService`) leveraging the official Google GenAI Java SDK (`gemini-1.5-flash`).
+- **System Prompt & Input Validation:** Enforces strict persona guidelines via system prompt configuration, input sanitization, and length bounds checking, accompanied by an intelligent rule-based fallback engine.
+
+### 🐳 Multi-Stage Docker Builds & Decoupled Persistence
+- **Optimized Multi-Stage Builds:**
+  - **Backend:** Stage 1 builds with `eclipse-temurin:21-jdk-alpine`; Stage 2 packages into a minimal `eclipse-temurin:21-jre-alpine` runtime running as an unprivileged user (`10001:10001`).
+  - **Frontend:** Stage 1 compiles React assets via Node.js; Stage 2 serves static artifacts using Nginx Alpine with built-in reverse proxying.
+- **Decoupled Persistence:** Docker Compose manages the full stack with decoupled volume mounting (`.docker/mysql`), ensuring database persistence across container lifecycles.
+
+---
+
+## 📁 Repository Structure
 
 ```text
 .
-├── back_end/                 # Spring Boot 3.5.1 API
-│   ├── src/main/java/        # Controllers, services, security, and models
-│   ├── src/main/resources/   # Application configuration and schema
-│   └── src/test/             # Backend tests
-├── front_end/                # React 18 + Vite website
-│   ├── src/api/              # Axios API clients
-│   ├── src/components/       # Shared UI components
-│   ├── src/context/          # Authentication and cart state
-│   └── src/pages/            # Store, auth, cart, checkout, orders, and admin
-├── INTEGRATION_PLAN.md       # API contracts and integration reference
-└── readme                    # This guide
+├── back_end/                         # Spring Boot 3.5.1 Microservice (Java 21)
+│   ├── src/main/java/org/telusko/e_commmerce_proj/
+│   │   ├── controller/               # REST Endpoints (Cart, Order, Store, ChatBot)
+│   │   ├── servlet/                  # Business & Security Services (Order, Cart, JWT, OAuth2, GenAI)
+│   │   ├── filters/                  # JWT Authentication Filter
+│   │   ├── model/                    # JPA Entities (Gamers, Products, Order, Cart)
+│   │   ├── repository/               # Spring Data JPA Repositories
+│   │   ├── DTOs/                     # Request & Response Records / DTOs
+│   │   ├── mappers/                  # MapStruct Entity-DTO Mappers
+│   │   └── exceptions/               # Centralized Global Exception Handler
+│   ├── src/main/resources/           # application.properties & SQL schemas
+│   ├── Dockerfile                    # Multi-stage Java 21 build
+│   └── pom.xml                       # Maven dependencies & build configuration
+├── front_end/                        # React 18 + Vite Web Application
+│   ├── src/api/                      # Axios clients with JWT Bearer interceptors
+│   ├── src/components/               # UI components (Navbar, CartDrawer, ChatWidget, etc.)
+│   ├── src/context/                  # AuthContext & CartContext
+│   ├── src/pages/                    # Storefront, Checkout, Orders, Admin Dashboard
+│   ├── Dockerfile                    # Multi-stage Node + Nginx build
+│   └── vite.config.js                # Vite dev server & proxy rules
+├── docker-compose.yml                # Full-stack container orchestration
+├── INTEGRATION_PLAN.md               # API contracts and frontend integration specs
+├── SOFTWARE_ARCHITECTURE.md          # Architectural patterns and system flow
+└── README.md                         # Project documentation
 ```
 
-## Website features
+---
 
-- Username/password registration and login with BCrypt and JWT
-- Optional Google OAuth2 sign-in
-- Gaming gear catalogue, product details, search, and image rendering
-- Admin-only product creation, editing, image upload, and deletion
-- Persistent carts with add, remove, and clear operations
-- Transactional checkout with idempotency keys
-- Inventory-safe stock decrement and cancellation restoration
-- Order history and order cancellation
-- Optional authenticated Enigma AI assistant
-- Validation, centralized JSON errors, and Swagger/OpenAPI documentation
+## 🛠️ Technology Stack
 
-## Technology stack
+| Layer | Technologies |
+| :--- | :--- |
+| **Backend** | Java 21, Spring Boot 3.5.1, Spring Security, Spring Data JPA, Hibernate, JJWT 0.12.6, Google GenAI SDK, MapStruct, Lombok |
+| **Frontend** | React 18, Vite, React Router 6, Axios, Tailwind CSS, Lucide Icons |
+| **Database** | MySQL 8.4 (InnoDB, ACID compliant) |
+| **DevOps & Containers** | Docker, Docker Compose, Multi-stage builds, Nginx Reverse Proxy |
+| **Documentation & Quality** | OpenAPI / Swagger 3 (`/swagger-ui.html`), JUnit 5, Spring Security Test |
 
-### Backend
+---
 
-- Java 21+
-- Spring Boot 3.5.1
-- Spring Web, Spring Data JPA, and Spring Security
-- MySQL 8+
-- JJWT, Google OAuth2, and Google GenAI
-- MapStruct and Lombok
+## 🚀 Quickstart Guide
 
-### Frontend
+### Prerequisites
+- **Java 21** & **Maven 3.9+** (or use included `./mvnw`)
+- **Node.js 18+** & **npm**
+- **MySQL 8+** (or Docker)
 
-- React 18
-- React Router
-- Axios
-- Vite
-- Tailwind CSS
+---
 
-## Requirements
+### Option A: Run with Docker Compose (Recommended)
 
-- Java 21 or newer
-- MySQL 8 or newer
-- Node.js 18 or newer
-- npm
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/om2006-dev/ecom_basic_sboot.git
+   cd ecom_basic_sboot
+   ```
 
-## Configuration
+2. **Configure environment variables:**
+   ```powershell
+   Copy-Item .env.example .env
+   # Update MYSQL_PASSWORD, MYSQL_ROOT_PASSWORD, and JWT_SECRET in .env
+   ```
 
-Never commit secrets. Configure the backend with environment variables:
+3. **Start the complete stack:**
+   ```powershell
+   docker compose up --build -d
+   ```
+   - **Frontend & App:** `http://localhost`
+   - **Backend API Docs (Swagger):** `http://localhost/backend/swagger-ui/index.html`
 
-```text
-DB_URL=jdbc:mysql://localhost:3306/spring_security
-DB_USERNAME=root
-DB_PASSWORD=<your-database-password>
-JWT_SECRET=<long-random-secret>
-GOOGLE_CLIENT_ID=<optional-google-client-id>
-GOOGLE_CLIENT_SECRET=<optional-google-client-secret>
-GEMINI_API_KEY=<optional-gemini-api-key>
-FRONTEND_URL=http://localhost:3000
-OAUTH_REDIRECT_URI=http://localhost:3000/backend/login/oauth2/code/google
-```
+---
 
-Create the `spring_security` database before starting the backend. Hibernate
-uses `ddl-auto=update`. The local JWT secret fallback is for development only;
-the `prod` profile requires `JWT_SECRET`, database credentials, and OAuth
-redirect/return URLs from the environment.
+### Option B: Run Locally for Development
 
-Google OAuth2 and the Google GenAI-backed chat are optional; the core
-username/password shopping flow works without them. Google credentials are
-placeholders unless configured with valid OAuth client credentials.
+#### 1. Start the Backend (Spring Boot)
 
-## Run Enigma locally
-
-Start the backend:
+Ensure MySQL is running and the `spring_security` database exists.
 
 ```powershell
 cd back_end
 .\mvnw.cmd spring-boot:run
 ```
+The API server starts at `http://localhost:8080`.
 
-The API runs at `http://localhost:8080`.
+#### 2. Start the Frontend (React + Vite)
 
-Start the website in a second terminal:
+In a separate terminal:
 
 ```powershell
 cd front_end
 npm install
 npm run dev
 ```
+The application will be accessible at `http://localhost:3000`.
 
-The Enigma website runs at `http://localhost:3000`. Vite proxies API and OAuth
-requests to the backend during development.
+---
 
-## Build separate Docker images
+## ⚙️ Environment Configuration
 
-The API and website have separate multi-stage Dockerfiles:
+| Variable | Description | Default / Example |
+| :--- | :--- | :--- |
+| `DB_URL` | MySQL JDBC connection string | `jdbc:mysql://localhost:3306/spring_security` |
+| `DB_USERNAME` | Database username | `root` |
+| `DB_PASSWORD` | Database password | `your_secure_password` |
+| `JWT_SECRET` | 256-bit Base64-encoded secret key for signing JWTs | `local-development-only-change-before-deploy-32` |
+| `GEMINI_API_KEY` | Google Gemini API Key for AI Assistant | `AIzaSy...` *(Optional)* |
+| `GOOGLE_CLIENT_ID` | Google OAuth2 Client ID | `your-google-client-id` *(Optional)* |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth2 Client Secret | `your-google-client-secret` *(Optional)* |
+| `FRONTEND_URL` | Frontend origin URL for CORS and OAuth redirect | `http://localhost:3000` |
+| `OAUTH_REDIRECT_URI` | Google OAuth authorized redirect URI | `http://localhost:3000/backend/login/oauth2/code/google` |
 
-```powershell
-docker build -t enigma-backend:latest .\back_end
-docker build --build-arg VITE_API_URL=/backend -t enigma-frontend:latest .\front_end
-```
+---
 
-The frontend image serves the Vite build with Nginx. Nginx reverse-proxies
-`/backend/*` to the backend container, so the browser never needs the
-backend's private container address. `VITE_API_URL` is baked into the
-frontend at image build time and is a URL/path, never a secret. Google login
-is hidden by default; to show the button, enable it with
-`--build-arg VITE_GOOGLE_OAUTH_ENABLED=true` and configure the backend's real
-Google OAuth credentials.
+## 📡 REST API Reference
 
-## Run the full Docker Compose stack
+### 🔓 Public Endpoints
+- `POST /auth/login` — Authenticate with username & password; returns JWT token.
+- `POST /register` — Register a new gamer customer account.
+- `GET /oauth2/authorization/google` — Initiate Google OAuth2 login flow.
+- `GET /v3/api-docs` & `/swagger-ui.html` — Interactive OpenAPI documentation.
 
-Compose starts the frontend, backend, and MySQL. MySQL is not published on a
-host port and its data is stored under `.docker/mysql` by default.
+### 🛡️ Authenticated Customer Endpoints (`ROLE_USER` / `ROLE_ADMIN`)
+- `GET /getall` — Retrieve product catalog.
+- `GET /getProduct/{id}` — Get single product details and image.
+- `GET /search?keyword=...` — Search products by title, description, or category.
+- `GET /cart` — View user's persistent cart.
+- `POST /cart/add` — Add item to cart.
+- `DELETE /cart/items/{itemId}` — Remove item from cart.
+- `DELETE /cart/clear` — Empty current cart.
+- `POST /orders/checkout` — Execute transactional checkout with `idempotencyKey`.
+- `GET /orders/history` — Fetch user's past orders and statuses.
+- `POST /orders/{orderId}/cancel` — Cancel pending order and restore stock.
+- `POST /api/chat` — Query the Google GenAI shopping assistant.
 
-```powershell
-Copy-Item .env.example .env
-# Edit .env: replace both database passwords and JWT_SECRET with unique values.
-New-Item -ItemType Directory -Force .docker\mysql
-docker compose up --build -d
-```
+### 👑 Admin Management Endpoints (`ROLE_ADMIN`)
+- `POST /addProduct` — Create new catalog item with multipart image upload.
+- `PUT /update/{id}` — Modify existing product details and inventory.
+- `DELETE /delete/{id}` — Remove product from catalog.
 
-Open `http://localhost`. Stop containers without deleting database data with
-`docker compose down`; do not remove `.docker/mysql` if you want to preserve
-the database. For local Google OAuth, use valid credentials and register the
-callback URL `http://localhost/backend/login/oauth2/code/google`.
+---
 
-## AWS EC2 demo deployment
+## 🧪 Testing & Verification
 
-The Compose setup can run on a single EC2 instance for a portfolio/demo.
-Attach a separate EBS volume, format and mount it (for example at
-`/srv/enigma`), create `/srv/enigma/mysql`, then set
-`MYSQL_DATA_PATH=/srv/enigma/mysql` in `.env`. Run the same Compose command on
-the instance after installing Docker Compose. The EBS mount must be active
-before starting MySQL. Restrict SSH ingress to your IP; expose only the web
-ports you need, and never expose MySQL port 3306 publicly.
-
-Set strong unique secrets in `.env`. For Google OAuth, use real client
-credentials, set `VITE_GOOGLE_OAUTH_ENABLED=true` (then rebuild the frontend),
-set `FRONTEND_URL` to the public HTTPS URL, set
-`OAUTH_REDIRECT_URI` to
-`https://<your-domain>/backend/login/oauth2/code/google`, and register that
-exact redirect URI with Google. Configure HTTPS before using login on the
-public internet. Take EBS snapshots/database backups; persistence is not a
-backup. AWS compute, EBS, and data transfer may incur charges. This single-EC2
-layout is not highly available or a managed production database.
-
-## API overview
-
-### Public authentication
-
-- `POST /auth/login`
-- `POST /register`
-- `GET /oauth2/authorization/google`
-
-### Authenticated customer operations
-
-- `GET /getall`
-- `GET /getProduct/{id}`
-- `GET /search?keyword=...`
-- `GET /cart`
-- `POST /cart/add`
-- `DELETE /cart/items/{itemId}`
-- `DELETE /cart/clear`
-- `POST /orders/checkout`
-- `GET /orders/history`
-- `POST /orders/{orderId}/cancel`
-- `POST /api/chat`
-
-### Admin operations
-
-- `POST /addProduct`
-- `PUT /update/{id}`
-- `DELETE /delete/{id}`
-
-Protected requests use `Authorization: Bearer <jwt-token>`.
-
-See `INTEGRATION_PLAN.md` for request bodies, response shapes, multipart
-field names, roles, and frontend mappings.
-
-## Validation
-
-Run backend tests:
-
+Execute the backend test suite:
 ```powershell
 cd back_end
 .\mvnw.cmd test
 ```
 
-The backend test context requires a reachable MySQL instance and valid
-`DB_PASSWORD`.
-
-Build the frontend:
-
+Build and validate frontend production bundle:
 ```powershell
 cd front_end
 npm run build
 ```
 
-## Security and repository hygiene
+---
 
-- Keep database passwords, JWT secrets, OAuth credentials, and API keys in
-  environment variables.
-- Never commit `.env` files or generated `node_modules`, `dist`, or `target`
-  directories.
-- Use a unique production `JWT_SECRET`; never use the local fallback in
-  deployment.
-- Configure the Google OAuth redirect URI for the deployed Enigma URL.
+## 🔒 Security & Best Practices
+
+- **Never Commit Secrets:** Sensitive keys and credentials are read strictly from environment variables.
+- **Non-Root Containers:** Backend Docker runtime executes under an unprivileged user (`USER 10001:10001`).
+- **Database Safety:** MySQL port `3306` is unexposed on the host in production Compose setups.
